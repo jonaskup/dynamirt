@@ -9,13 +9,14 @@ from .gllvm.terms.custom import CustomTerm
 from .gllvm.context import ModelContext
 from .gllvm.terms.discrete import GRW, AR1
 from .gllvm.terms.continuous import GP, HSGP
+from .gllvm.terms.subset import Subset
 from .gllvm.loadings import Full, Fixed, Confirmatory, Sparsity
 from .loadings import q_matrix
 from .gllvm.parameters import Param, Pool
 
 __all__ = [
     "dynamirt", "GLLVM", "fit_mcmc", "fit_svi", "accuracy", "log_loss", "ranked_probability_score",
-    "Linear", "GRW", "AR1", "GP", "HSGP",
+    "Linear", "GRW", "AR1", "GP", "HSGP", "Subset",
     "CustomTerm", "ModelContext",
     "Full", "Fixed", "Confirmatory", "Sparsity",
     "q_matrix",
