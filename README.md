@@ -4,6 +4,9 @@
     <img alt="dynamirt" width="420" src="https://raw.githubusercontent.com/JonasKup/dynamirt/main/imgs/dynamirt_text_logo_bright_bg.png">
   </picture>
 </p>
+<p align="center">
+  <a href="https://dynamirt.readthedocs.io/">documentation</a>
+</p>
 <!-- logo-end -->
 
 **dynamirt** is a Python/NumPyro package for Bayesian static and longitudinal
@@ -32,10 +35,6 @@ python -m pip install dynamirt
 
 If you want to use dynamirt on GPU you need to install it into an environment with [GPU-enabled JAX](https://docs.jax.dev/en/latest/installation.html).
 Otherwise, the default CPU-only JAX will be installed.
-
-## Documentation
-
-https://dynamirt.readthedocs.io/
 
 ## Building a model
 
