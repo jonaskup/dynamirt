@@ -55,7 +55,9 @@ def dynamirt(
             False otherwise.
         corr: If True and residuals are included, an LKJ-Cholesky
             correlation structure is estimated across latent
-            dimensions. Defaults to False.
+            dimensions (recorded as ``latent.residuals.correlation``
+            and ``latent.residuals.correlation_cholesky`` when
+            ``n_latent > 1``). Defaults to False.
         model_type_kwargs: Extra keyword arguments forwarded to the
             IRT family constructor for `model_type`. For polytomous models,
             ``n_cat`` is required. It is an integer or a sequence of counts 

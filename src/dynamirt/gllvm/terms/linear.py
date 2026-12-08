@@ -36,8 +36,9 @@ class Linear:
         corr: Axis along which to introduce LKJ-Cholesky correlations
             among coefficients. ``"predictors"`` correlates across
             covariates, ``"variables"`` across response variables or
-            latent dimensions, ``"both"`` across both jointly. Defaults
-            to None.
+            latent dimensions, ``"both"`` across both jointly. When the
+            correlated axis has size > 1, records ``correlation_cholesky``
+            and deterministic ``correlation``. Defaults to None.
         coef: ``Param`` controlling the prior and pooling behaviour of
             the raw coefficients. Defaults to Normal(0, 1) sampled
             independently per group and per variable.
@@ -76,6 +77,7 @@ class Linear:
         coef = self.coef.sample_raw("coef.raw", n_free, n_target, (n_predictors,))
 
         # b = group_by-level, v = variable/latent, o = over
+        L = None
         if self.corr == "predictors" and n_predictors > 1:
             L = numpyro.sample("correlation_cholesky", dist.LKJCholesky(n_predictors, 1))
             coef = jnp.einsum("bvo,po->bvp", coef, L)
@@ -87,6 +89,9 @@ class Linear:
             L = numpyro.sample("correlation_cholesky", dist.LKJCholesky(m, 1))
             b = coef.shape[0]
             coef = (coef.reshape(b, m) @ L.T).reshape(b, n_target, n_predictors)
+
+        if L is not None:
+            numpyro.deterministic("correlation", L @ L.T)
             
         coef = self.coef.apply_partial_pooling("coef", coef, n_free, n_target, (n_predictors,))
         coef = jnp.broadcast_to(coef, (n_free, n_target, n_predictors))
