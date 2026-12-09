@@ -27,7 +27,7 @@ from dynamirt import (
     Subset,
     dynamirt,
 )
-from dynamirt.gllvm.families import Bernoulli, Gaussian, NegBinom
+from dynamirt.gllvm.families import Bernoulli, Beta, Gamma, Gaussian, NegBinom, Poisson
 
 jax.config.update("jax_enable_x64", True)
 
@@ -70,6 +70,9 @@ def test_unequal_ordinal_categories_and_padding(family):
         (Gaussian(), np.array([[0.2, -1.1, 0.5], [1.3, np.nan, -0.4], [-0.2, 0.8, 0.1]])),
         (Bernoulli(), np.array([[0.0, 1.0, np.nan], [1.0, 0.0, 1.0], [1.0, 1.0, 0.0]])),
         (NegBinom(), np.array([[0.0, 3.0, np.nan], [2.0, 1.0, 0.0], [4.0, 0.0, 1.0]])),
+        (Poisson(), np.array([[0.0, 3.0, np.nan], [2.0, 1.0, 0.0], [4.0, 0.0, 1.0]])),
+        (Gamma(), np.array([[0.5, 2.3, np.nan], [1.1, 0.4, 3.2], [np.nan, 1.8, 0.9]])),
+        (Beta(), np.array([[0.2, 0.7, np.nan], [0.5, 0.1, 0.9], [np.nan, 0.4, 0.6]])),
     ],
 )
 def test_gllvm_families_log_density_and_gradients(family, responses):
