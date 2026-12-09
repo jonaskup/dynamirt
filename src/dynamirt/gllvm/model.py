@@ -1,6 +1,8 @@
 from typing import Sequence, Mapping, List, Callable
 
 import numpyro
+from numpyro.distributions import constraints
+from numpyro.distributions.transforms import biject_to
 import numpy as np
 
 import jax.numpy as jnp
@@ -11,6 +13,15 @@ from functools import partial
 from .context import ModelContext
 from .loadings import Full
 from .families import Gaussian
+
+
+def _mask_fill_value(support):
+    """Return an in-support stand-in value for masked (NaN) observations."""
+    while isinstance(support, constraints._IndependentConstraint):
+        support = support.base_constraint
+    if support.is_discrete:
+        return getattr(support, "lower_bound", 0)
+    return biject_to(support)(0.0)
 
 
 def _validate_responses(responses, discrete, n_cat=None):
@@ -215,7 +226,7 @@ def gllvm(
     else:
         _validate_responses(responses, family_fn.support.is_discrete, getattr(family, "n_cat", None))
         mask = jnp.isnan(responses)
-        obs=jnp.where(mask, 0.0, responses)
+        obs = jnp.where(mask, _mask_fill_value(family_fn.support), responses)
         
         if family_fn.support.is_discrete:
             obs = obs.astype(jnp.result_type(int))
